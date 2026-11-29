@@ -1197,8 +1197,8 @@ function getFramePaths({ base, count, type, pad }) {
 
     const power = Math.abs(averageDiffPerMs);
 
+    // const SPIN_THRESHOLD = 0.009;
     const SPIN_THRESHOLD = 0.018;
-    // const SPIN_THRESHOLD = 0.018;
     const RUN_THRESHOLD = 0;
     const RUN_MAX_FPS = 24;
     const RUN_MIN_FPS = 4;
