@@ -1165,8 +1165,12 @@ function getFramePaths({ base, count, type, pad }) {
   addEventListener(
     "pointerdown",
     () => {
-      audio.play();
-      audio.pause();
+      try {
+        audio.play();
+        audio.pause();
+      } catch (error) {
+        console.warn(error);
+      }
     },
     { once: true }
   );
@@ -1272,7 +1276,11 @@ function getFramePaths({ base, count, type, pad }) {
     }
 
     if (shouldMusicPlay) {
-      audio.play();
+      try {
+        audio.play();
+      } catch (error) {
+        console.warn(error);
+      }
 
       if (!isSafari) {
         audio.volume = Math.min(audio.volume + 0.005 * deltaTime, 1);
