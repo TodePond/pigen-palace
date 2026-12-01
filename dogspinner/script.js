@@ -1164,9 +1164,9 @@ function getFramePaths({ base, count, type, pad }) {
 
   addEventListener(
     "pointerdown",
-    () => {
+    async () => {
       try {
-        audio.play();
+        await audio.play();
         audio.pause();
       } catch (error) {
         console.warn(error);
@@ -1177,7 +1177,7 @@ function getFramePaths({ base, count, type, pad }) {
 
   idleAnimation.dummy.visible = true;
   let pauseSafariScore = 0;
-  function updateDogState(deltaTime) {
+  async function updateDogState(deltaTime) {
     const rotation = armBoil.dummy.rotation;
     const quadrant = Math.floor(rotation / (Math.PI / 2));
     const previousQuadrant = Math.floor(previousRotation / (Math.PI / 2));
@@ -1277,7 +1277,7 @@ function getFramePaths({ base, count, type, pad }) {
 
     if (shouldMusicPlay) {
       try {
-        audio.play();
+        await audio.play();
       } catch (error) {
         console.warn(error);
       }
