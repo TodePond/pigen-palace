@@ -5,5 +5,5 @@
 
 @font-face {
   font-family: "Avenir";
-  src: url("assets/fonts/AVENIRLTSTD-BOOK.OTF") format("opentype");
+  src: url("/assets/fonts/AVENIRLTSTD-BOOK.OTF") format("opentype");
 }

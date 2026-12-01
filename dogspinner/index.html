@@ -6,4 +6,77 @@
 <!-- favicon -->
 <link rel="icon" href="assets/favicon.png" />
 <link rel="stylesheet" href="style.css" />
+<style>
+  * {
+    font-family: "Avenir", sans-serif;
+    /* box-sizing: border-box; */
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+    /* justify-content: space-between; */
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+  }
+
+  a {
+    color: rgb(200, 00, 200);
+  }
+
+  a:hover {
+    background-color: rgb(200, 00, 200);
+    color: white;
+    outline: 2px solid rgb(200, 00, 200);
+  }
+
+  .card-button {
+    font-size: 20px;
+    border: 1px solid rgb(200, 00, 200);
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    user-select: none;
+    padding-top: 13px;
+  }
+
+  .card-button:hover {
+    background-color: rgb(200, 00, 200);
+    color: white;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  canvas {
+    cursor: pointer;
+  }
+</style>
 <script type="module" src="script.js"></script>
+
+<p
+  id="tap-to-start"
+  style="
+    font-size: 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    /* align-items: center; */
+    padding-top: 70px;
+    justify-content: center;
+    animation: fadeIn 1s ease-in-out;
+  "
+>
+  Tap to start
+</p>

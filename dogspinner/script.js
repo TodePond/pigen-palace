@@ -1105,31 +1105,33 @@ function getFramePaths({ base, count, type, pad }) {
   addEventListener("resize", handleResize);
   handleResize();
 
-  addEntity(end);
-  addEntity(pivot);
-  addEntity(holeBoil);
+  function setupDogspinner() {
+    addEntity(end);
+    addEntity(pivot);
+    addEntity(holeBoil);
 
-  addEntity(idleAnimation);
-  addEntity(runAnimation);
-  addEntity(spinAnimation);
-  addEntity(tiredAnimation);
-  addEntity(transitionAnimation);
+    addEntity(idleAnimation);
+    addEntity(runAnimation);
+    addEntity(spinAnimation);
+    addEntity(tiredAnimation);
+    addEntity(transitionAnimation);
 
-  addEntity(titleBoil);
-  addEntity(armBoil);
-  addEntity(handleBoil);
+    addEntity(titleBoil);
+    addEntity(armBoil);
+    addEntity(handleBoil);
 
-  handle.playMusic = function () {
-    if (shouldMusicPlay) {
-      // audio.play();
-    }
-  };
+    handle.playMusic = function () {
+      if (shouldMusicPlay) {
+        // audio.play();
+      }
+    };
 
-  addEntity(handle);
-  addEntity(arm);
-  addEntity(blipBoil);
+    addEntity(handle);
+    addEntity(arm);
+    addEntity(blipBoil);
+  }
 
-  const audioContext = new AudioContext();
+  // const audioContext = new AudioContext();
   const audio = new Audio("assets/music/XMASSMALL2026.mp3#t=00:00:00.6");
   // const audio = new Audio("assets/music/XMASMEGAMIX2026.mp3#t=00:00:00.6");
   // const audio = new Audio("assets/music/Dogspinner Auld Lang Syne and April Showers Extended.mp3");
@@ -1165,21 +1167,17 @@ function getFramePaths({ base, count, type, pad }) {
 
   addEventListener(
     "pointerdown",
-    async () => {
-      try {
-        await audioContext.resume();
-        await audio.play();
-        audio.pause();
-      } catch (error) {
-        console.warn(error);
-      }
+    () => {
+      // audioContext.resume().catch((error) => console.warn(error));
+      audio.play().catch((error) => console.warn(error));
+      audio.pause();
     },
     { once: true }
   );
 
   idleAnimation.dummy.visible = true;
   let pauseSafariScore = 0;
-  async function updateDogState(deltaTime) {
+  function updateDogState(deltaTime) {
     const rotation = armBoil.dummy.rotation;
     const quadrant = Math.floor(rotation / (Math.PI / 2));
     const previousQuadrant = Math.floor(previousRotation / (Math.PI / 2));
@@ -1278,12 +1276,8 @@ function getFramePaths({ base, count, type, pad }) {
     }
 
     if (shouldMusicPlay) {
-      try {
-        await audioContext.resume();
-        await audio.play();
-      } catch (error) {
-        console.warn(error);
-      }
+      // audioContext.resume().catch((error) => console.warn(error));
+      audio.play().catch((error) => console.warn(error));
 
       if (!isSafari) {
         audio.volume = Math.min(audio.volume + 0.005 * deltaTime, 1);
@@ -1310,4 +1304,17 @@ function getFramePaths({ base, count, type, pad }) {
       // }
     }
   }
+
+  addEventListener(
+    "pointerup",
+    () => {
+      const textToStart = document.getElementById("tap-to-start");
+      if (textToStart) {
+        textToStart.style.display = "none";
+      }
+      canvas.style.cursor = "inherit";
+      setupDogspinner();
+    },
+    { once: true }
+  );
 }
