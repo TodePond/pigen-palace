@@ -1129,6 +1129,7 @@ function getFramePaths({ base, count, type, pad }) {
   addEntity(arm);
   addEntity(blipBoil);
 
+  const audioContext = new AudioContext();
   const audio = new Audio("assets/music/XMASSMALL2026.mp3#t=00:00:00.6");
   // const audio = new Audio("assets/music/XMASMEGAMIX2026.mp3#t=00:00:00.6");
   // const audio = new Audio("assets/music/Dogspinner Auld Lang Syne and April Showers Extended.mp3");
@@ -1166,6 +1167,7 @@ function getFramePaths({ base, count, type, pad }) {
     "pointerdown",
     async () => {
       try {
+        await audioContext.resume();
         await audio.play();
         audio.pause();
       } catch (error) {
@@ -1277,6 +1279,7 @@ function getFramePaths({ base, count, type, pad }) {
 
     if (shouldMusicPlay) {
       try {
+        await audioContext.resume();
         await audio.play();
       } catch (error) {
         console.warn(error);
