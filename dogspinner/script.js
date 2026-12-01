@@ -1203,34 +1203,6 @@ function getFramePaths({ base, count, type, pad }) {
     const RUN_MAX_FPS = 24;
     const RUN_MIN_FPS = 4;
 
-    if (shouldMusicPlay) {
-      audio.play();
-
-      if (!isSafari) {
-        audio.volume = Math.min(audio.volume + 0.005 * deltaTime, 1);
-        audio.playbackRate = Math.min(audio.playbackRate + 0.001 * deltaTime, 1);
-      } else {
-        audio.volume = Math.min(audio.volume + 0.003 * deltaTime, 1);
-      }
-    } else {
-      // if (!audio.paused) {
-      if (!isSafari) {
-        audio.volume = Math.max(audio.volume - 0.002 * deltaTime, 0);
-        audio.playbackRate = Math.max(audio.playbackRate - 0.001 * deltaTime, 0.5);
-      } else {
-        const score = 0.001 * deltaTime;
-        pauseSafariScore += score;
-        if (pauseSafariScore > 3) {
-          audio.pause();
-        }
-        audio.volume = Math.max(audio.volume - 0.001 * deltaTime, 0);
-      }
-      if (audio.volume <= 0) {
-        audio.pause();
-      }
-      // }
-    }
-
     idleAnimation.dummy.visible = false;
     runAnimation.dummy.visible = false;
     spinAnimation.dummy.visible = false;
@@ -1297,6 +1269,34 @@ function getFramePaths({ base, count, type, pad }) {
         idleAnimation.dummy.visible = true;
         currentState = "idle";
       }
+    }
+
+    if (shouldMusicPlay) {
+      audio.play();
+
+      if (!isSafari) {
+        audio.volume = Math.min(audio.volume + 0.005 * deltaTime, 1);
+        audio.playbackRate = Math.min(audio.playbackRate + 0.001 * deltaTime, 1);
+      } else {
+        audio.volume = Math.min(audio.volume + 0.003 * deltaTime, 1);
+      }
+    } else {
+      // if (!audio.paused) {
+      if (!isSafari) {
+        audio.volume = Math.max(audio.volume - 0.002 * deltaTime, 0);
+        audio.playbackRate = Math.max(audio.playbackRate - 0.001 * deltaTime, 0.5);
+      } else {
+        const score = 0.001 * deltaTime;
+        pauseSafariScore += score;
+        if (pauseSafariScore > 3) {
+          audio.pause();
+        }
+        audio.volume = Math.max(audio.volume - 0.001 * deltaTime, 0);
+      }
+      if (audio.volume <= 0) {
+        audio.pause();
+      }
+      // }
     }
   }
 }
